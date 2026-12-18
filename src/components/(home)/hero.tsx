@@ -12,7 +12,7 @@ const stats = [
 
 export default function Hero() {
   return (
-    <section className="sec-ff relative flex min-h-[640px] flex-col overflow-hidden bg-pry-clr text-txt-clr md:min-h-[760px]">
+    <section className="sec-ff relative -mt-21 flex min-h-160 flex-col overflow-hidden bg-pry-clr text-txt-clr md:min-h-190">
       {/* Background photo: public/white_house.jpg */}
       <Image
         src="/outside.jpg"
@@ -27,22 +27,9 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent via-45% to-pry-clr" />
       <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-pry-clr via-pry-clr/80 to-transparent" />
 
-      {/* Top bar */}
-      <header className="relative z-10 flex items-center justify-between px-6 py-6 md:px-12">
-        <a href="#" className="pry-ff text-xl">
-          T prime <span className="text-acc-clr">Investment</span>
-        </a>
-        <a
-          href="#rsvp"
-          className="rounded-full bg-acc-clr px-5 py-2.5 text-xs font-semibold tracking-wide text-pry-clr transition hover:bg-acc-hover-clr focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-txt-clr"
-        >
-          RSVP to Open House
-        </a>
-      </header>
-
       {/* Headline block */}
       <div className="relative z-10 mt-auto px-6 pb-10 md:px-12 md:pb-12">
-        <p className="mb-6 inline-block border border-acc-clr/70 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-acc-clr">
+        <p className="mb-6 inline-block border border-txt-clr px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-txt-clr">
           Open house · This weekend
         </p>
 
@@ -52,7 +39,7 @@ export default function Hero() {
           Omagwa, PH 511101
         </h1>
 
-        <p className="mt-5 text-sm text-txt-clr/70 md:text-base">
+        <p className="mt-5 text-sm text-acc-clr md:text-base">
           Omagwa &nbsp;•&nbsp; Offered at ₦35M
         </p>
       </div>

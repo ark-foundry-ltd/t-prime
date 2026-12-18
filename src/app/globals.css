@@ -38,7 +38,7 @@ body {
   /* white: headings and body text */
   --mono-clr: #F1F4F9;
 
-  --pry-ff: 'DM Serif Display', sans-serif;
+  --pry-ff: 'Cormorant Garamond', sans-serif;
   /* headings, logo, stat numbers */
   --sec-ff: 'DM Sans', sans-serif;
   /* body, button, labels */

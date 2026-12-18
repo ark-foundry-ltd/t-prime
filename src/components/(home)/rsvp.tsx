@@ -130,7 +130,7 @@ export default function Rsvp() {
           ) : (
             <form onSubmit={onSubmit} noValidate={false} className="space-y-4">
               <div>
-                <h3 className="pry-ff text-2xl">Reserve Your Spot</h3>
+                <h3 className="pry-ff text-2xl font-semibold">Reserve Your Spot</h3>
                 <p className="mt-1 text-xs text-muted-clr">
                   We&rsquo;ll send the disclosure packet and directions 24 hours before.
                 </p>
