@@ -14,6 +14,8 @@ import {
   RotateCcw,
   Building2,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import Reveal from "@/components/(home)/reveal";
 
 type Room = {
   name: string;
@@ -176,6 +178,7 @@ export default function FloorPlan() {
       className="sec-ff bg-mono-clr px-6 py-16 text-pry-clr md:px-12 md:py-24"
     >
       <div className="mx-auto max-w-5xl">
+        <Reveal>
         <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-acc-clr">
           Floor plans
         </p>
@@ -183,9 +186,12 @@ export default function FloorPlan() {
         <p className="mb-10 max-w-xl text-sm leading-relaxed text-pry-clr/70">
           Choose a plan to see its configuration, room arrangement and area.
         </p>
+        </Reveal>
 
+        <Reveal delay={0.1}>
         {/* Tabs: scrolls on small screens, scrollbar hidden */}
-        <div
+        <motion.div
+          layoutScroll
           role="tablist"
           aria-label="Floor plan types"
           onKeyDown={onTabKeyDown}
@@ -206,101 +212,115 @@ export default function FloorPlan() {
                 tabIndex={selected ? 0 : -1}
                 type="button"
                 onClick={() => setActiveId(p.id)}
-                className={`-mb-px shrink-0 border-b-2 pb-4 text-left transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-clr ${
-                  selected
-                    ? "border-acc-clr text-pry-clr"
-                    : "border-transparent text-pry-clr/50 hover:text-pry-clr/80"
+                className={`relative shrink-0 pb-4 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-acc-clr ${
+                  selected ? "text-pry-clr" : "text-pry-clr/50 hover:text-pry-clr/80"
                 }`}
               >
                 <span className="font-sans block text-lg font-semibold">{p.name}</span>
                 <span className="block text-xs">{p.propertyType}</span>
+
+                {selected && (
+                  <motion.span
+                    layoutId="floor-plan-underline"
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-acc-clr"
+                    transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                  />
+                )}
               </button>
             );
           })}
-        </div>
+        </motion.div>
 
         {/* Active plan */}
-        <div
-          role="tabpanel"
-          id={`panel-${plan.id}`}
-          aria-labelledby={`tab-${plan.id}`}
-          className="grid gap-10 md:grid-cols-[1.6fr_1fr] md:gap-14"
-        >
-          {/* Drawing */}
-          <div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-txt-clr">
-              {plan.image ? (
-                <Image
-                  key={plan.image}
-                  src={plan.image}
-                  alt={plan.imageAlt ?? `${plan.name} floor plan`}
-                  fill
-                  sizes="(min-width: 768px) 60vw, 100vw"
-                  className="object-contain p-6 md:p-10"
-                />
-              ) : (
-                <div className="absolute inset-4 flex flex-col items-center justify-center rounded border border-dashed border-pry-clr/30 p-6 text-center text-pry-clr md:inset-6">
-                  <p className="font-sans text-xl">{plan.name}</p>
-                  <p className="mt-2 text-sm text-pry-clr/70">
-                    Architectural drawing pending upload
-                  </p>
-                  <p className="mt-1 text-xs text-pry-clr/50">
-                    Placeholder only. This is not the floor plan.
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-4 flex items-center justify-between text-xs text-pry-clr/60">
-              <p>
-                {plan.image
-                  ? "Drawings are indicative and not to scale."
-                  : "Dimensions will appear once the drawing is uploaded."}
-              </p>
-              <button
-                type="button"
-                onClick={openViewer}
-                disabled={!plan.image}
-                className="inline-flex items-center gap-2 font-semibold text-pry-clr transition hover:text-acc-clr disabled:cursor-not-allowed disabled:text-pry-clr/30 disabled:hover:text-pry-clr/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-clr"
-              >
-                <Maximize2 size={14} aria-hidden="true" />
-                View in detail
-              </button>
-            </div>
-          </div>
-
-          {/* Details */}
-          <div>
-            <dl className="divide-y divide-pry-clr/15 border-y border-pry-clr/15">
-              {specs.map(({ icon: Icon, label, value }) => (
-                <div key={label} className="flex items-center justify-between gap-4 py-4">
-                  <dt className="flex items-center gap-3 text-sm text-pry-clr/60">
-                    <Icon size={16} className="text-acc-clr" aria-hidden="true" />
-                    {label}
-                  </dt>
-                  <dd className="font-sans text-right text-lg">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <h3 className="font-sans mb-2 mt-10 text-xl font-semibold">Room arrangement</h3>
-            <ul className="divide-y divide-pry-clr/15">
-              {plan.rooms.map((room) => (
-                <li key={room.name} className="py-4">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <p className="text-sm font-semibold">{room.name}</p>
-                    {room.size && (
-                      <p className="text-xs text-pry-clr/60">{room.size}</p>
-                    )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={plan.id}
+            role="tabpanel"
+            id={`panel-${plan.id}`}
+            aria-labelledby={`tab-${plan.id}`}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="grid gap-10 md:grid-cols-[1.6fr_1fr] md:gap-14"
+          >
+            {/* Drawing */}
+            <div>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-txt-clr">
+                {plan.image ? (
+                  <Image
+                    key={plan.image}
+                    src={plan.image}
+                    alt={plan.imageAlt ?? `${plan.name} floor plan`}
+                    fill
+                    sizes="(min-width: 768px) 60vw, 100vw"
+                    className="object-contain p-6 md:p-10"
+                  />
+                ) : (
+                  <div className="absolute inset-4 flex flex-col items-center justify-center rounded border border-dashed border-pry-clr/30 p-6 text-center text-pry-clr md:inset-6">
+                    <p className="font-sans text-xl">{plan.name}</p>
+                    <p className="mt-2 text-sm text-pry-clr/70">
+                      Architectural drawing pending upload
+                    </p>
+                    <p className="mt-1 text-xs text-pry-clr/50">
+                      Placeholder only. This is not the floor plan.
+                    </p>
                   </div>
-                  <p className="mt-1 text-sm leading-relaxed text-pry-clr/70">
-                    {room.detail}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+                )}
+              </div>
+
+              <div className="mt-4 flex items-center justify-between text-xs text-pry-clr/60">
+                <p>
+                  {plan.image
+                    ? "Drawings are indicative and not to scale."
+                    : "Dimensions will appear once the drawing is uploaded."}
+                </p>
+                <button
+                  type="button"
+                  onClick={openViewer}
+                  disabled={!plan.image}
+                  className="inline-flex items-center gap-2 font-semibold text-pry-clr transition hover:text-acc-clr disabled:cursor-not-allowed disabled:text-pry-clr/30 disabled:hover:text-pry-clr/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-clr"
+                >
+                  <Maximize2 size={14} aria-hidden="true" />
+                  View in detail
+                </button>
+              </div>
+            </div>
+
+            {/* Details */}
+            <div>
+              <dl className="divide-y divide-pry-clr/15 border-y border-pry-clr/15">
+                {specs.map(({ icon: Icon, label, value }) => (
+                  <div key={label} className="flex items-center justify-between gap-4 py-4">
+                    <dt className="flex items-center gap-3 text-sm text-pry-clr/60">
+                      <Icon size={16} className="text-acc-clr" aria-hidden="true" />
+                      {label}
+                    </dt>
+                    <dd className="font-sans text-right text-lg">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <h3 className="font-sans mb-2 mt-10 text-xl font-semibold">Room arrangement</h3>
+              <ul className="divide-y divide-pry-clr/15">
+                {plan.rooms.map((room) => (
+                  <li key={room.name} className="py-4">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <p className="text-sm font-semibold">{room.name}</p>
+                      {room.size && (
+                        <p className="text-xs text-pry-clr/60">{room.size}</p>
+                      )}
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-pry-clr/70">
+                      {room.detail}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+        </Reveal>
       </div>
 
       {/* Detail viewer */}
