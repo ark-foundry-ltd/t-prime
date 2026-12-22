@@ -79,9 +79,8 @@ export default function Rsvp() {
           <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-acc-clr">
             Open house schedule
           </p>
-          <h2 className="pry-ff mb-6 text-4xl leading-[1.1] md:text-5xl">
-            Come See It
-            <br />
+          <h2 className="font-sans mb-6 text-4xl leading-[1.1] md:text-5xl font-semibold">
+            Come see it
             in Person
           </h2>
           <p className="mb-8 max-w-md text-sm leading-relaxed text-txt-clr/70">
@@ -96,7 +95,7 @@ export default function Rsvp() {
                 key={slot.id}
                 className="flex items-center justify-between gap-4 py-4"
               >
-                <span className="pry-ff text-lg text-acc-clr">{slot.day}</span>
+                <span className="font-sans text-lg text-acc-clr">{slot.day}</span>
                 <span className="text-sm text-txt-clr/70">{slot.time}</span>
               </li>
             ))}
@@ -112,7 +111,7 @@ export default function Rsvp() {
                 className="mx-auto mb-4 text-acc-clr"
                 aria-hidden="true"
               />
-              <h3 className="pry-ff mb-2 text-2xl">You&rsquo;re on the list</h3>
+              <h3 className="font-sans mb-2 text-2xl">You&rsquo;re on the list</h3>
               <p className="mx-auto mb-6 max-w-xs text-sm leading-relaxed text-pry-clr/70">
                 {confirmedSlot
                   ? `We'll see you on ${confirmedSlot.day}, ${confirmedSlot.time}. `
@@ -130,7 +129,7 @@ export default function Rsvp() {
           ) : (
             <form onSubmit={onSubmit} noValidate={false} className="space-y-4">
               <div>
-                <h3 className="pry-ff text-2xl font-semibold">Reserve Your Spot</h3>
+                <h3 className="font-sans text-2xl font-semibold">Reserve Your Spot</h3>
                 <p className="mt-1 text-xs text-muted-clr">
                   We&rsquo;ll send the disclosure packet and directions 24 hours before.
                 </p>

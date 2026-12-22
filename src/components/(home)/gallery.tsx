@@ -77,7 +77,7 @@ export default function Gallery() {
         <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-acc-clr">
           Photo tour
         </p>
-        <h2 className="pry-ff mb-8 text-3xl text-pry-clr md:text-4xl">
+        <h2 className="font-sans mb-8 text-3xl text-pry-clr md:text-4xl font-semibold">
           Inside the Property
         </h2>
 

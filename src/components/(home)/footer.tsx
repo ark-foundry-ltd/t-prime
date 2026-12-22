@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1.2fr] md:gap-14">
           {/* Brand */}
           <div>
-            <a href="#" className="pry-ff text-2xl font-semibold">
+            <a href="#" className="font-sans text-2xl font-semibold">
               T-prime <span className="text-acc-clr">Investment</span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-pry-clr/70">
@@ -38,7 +38,7 @@ export default function Footer() {
 
           {/* Quick links */}
           <nav aria-label="Footer">
-            <h2 className="pry-ff mb-4 text-lg">Explore</h2>
+            <h2 className="font-sans mb-4 text-lg">Explore</h2>
             <ul className="space-y-3">
               {links.map((link) => (
                 <li key={link.href}>
@@ -52,7 +52,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h2 className="pry-ff mb-4 text-lg">Contact</h2>
+            <h2 className="font-sans mb-4 text-lg">Contact</h2>
             <ul className="space-y-3">
               {contact.map(({ icon: Icon, label, href }) => (
                 <li key={label} className="flex items-center gap-3">

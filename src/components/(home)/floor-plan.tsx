@@ -179,7 +179,7 @@ export default function FloorPlan() {
         <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-acc-clr">
           Floor plans
         </p>
-        <h2 className="pry-ff mb-3 text-3xl md:text-4xl">Architectural Layouts</h2>
+        <h2 className="font-sans mb-3 text-3xl md:text-4xl font-semibold">Architectural Layouts</h2>
         <p className="mb-10 max-w-xl text-sm leading-relaxed text-pry-clr/70">
           Choose a plan to see its configuration, room arrangement and area.
         </p>
@@ -212,7 +212,7 @@ export default function FloorPlan() {
                     : "border-transparent text-pry-clr/50 hover:text-pry-clr/80"
                 }`}
               >
-                <span className="pry-ff block text-lg">{p.name}</span>
+                <span className="font-sans block text-lg font-semibold">{p.name}</span>
                 <span className="block text-xs">{p.propertyType}</span>
               </button>
             );
@@ -240,7 +240,7 @@ export default function FloorPlan() {
                 />
               ) : (
                 <div className="absolute inset-4 flex flex-col items-center justify-center rounded border border-dashed border-pry-clr/30 p-6 text-center text-pry-clr md:inset-6">
-                  <p className="pry-ff text-xl">{plan.name}</p>
+                  <p className="font-sans text-xl">{plan.name}</p>
                   <p className="mt-2 text-sm text-pry-clr/70">
                     Architectural drawing pending upload
                   </p>
@@ -278,12 +278,12 @@ export default function FloorPlan() {
                     <Icon size={16} className="text-acc-clr" aria-hidden="true" />
                     {label}
                   </dt>
-                  <dd className="pry-ff text-right text-lg">{value}</dd>
+                  <dd className="font-sans text-right text-lg">{value}</dd>
                 </div>
               ))}
             </dl>
 
-            <h3 className="pry-ff mb-2 mt-10 text-xl">Room arrangement</h3>
+            <h3 className="font-sans mb-2 mt-10 text-xl font-semibold">Room arrangement</h3>
             <ul className="divide-y divide-pry-clr/15">
               {plan.rooms.map((room) => (
                 <li key={room.name} className="py-4">
@@ -313,7 +313,7 @@ export default function FloorPlan() {
         >
           <div className="flex items-center justify-between border-b border-pry-clr/15 px-5 py-3 md:px-8">
             <div>
-              <p className="pry-ff text-lg">{plan.name}</p>
+              <p className="font-sans text-lg">{plan.name}</p>
               <p className="text-xs text-pry-clr/60">{plan.propertyType}</p>
             </div>
 

@@ -29,12 +29,12 @@ export default function Hero() {
 
       {/* Headline block */}
       <div className="relative z-10 mt-auto px-6 pb-10 md:px-12 md:pb-12">
-        <p className="mb-6 inline-block border border-txt-clr px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-txt-clr">
+        {/* <p className="mb-6 inline-block border border-txt-clr px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-txt-clr font-sans">
           Open house · This weekend
-        </p>
+        </p> */}
 
-        <h1 className="pry-ff max-w-3xl text-5xl leading-[1.05] md:text-7xl">
-          1802 <em>Lakeview</em> Terrace
+        <h1 className="font-sans max-w-3xl text-5xl leading-[1.05] md:text-7xl font-semibold">
+          1802 Lakeview Terrace
           <br />
           Omagwa, PH 511101
         </h1>
@@ -58,7 +58,7 @@ export default function Hero() {
             <dt className="mt-1 text-[11px] uppercase tracking-widest text-txt-clr/55">
               {s.label}
             </dt>
-            <dd className="pry-ff text-2xl text-acc-clr md:text-3xl">
+            <dd className="font-sans text-2xl text-acc-clr md:text-3xl">
               {s.value}
             </dd>
           </div>

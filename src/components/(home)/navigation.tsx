@@ -21,7 +21,7 @@ export default function Navigation() {
           : "bg-transparent"
       }`}
     >
-      <a href="#" className="pry-ff min-w-0 truncate text-lg md:text-xl">
+      <a href="#" className="font-sans min-w-0 truncate text-lg md:text-xl font-semibold">
         T-prime <span className="text-acc-clr">Investment</span>
       </a>
       <a

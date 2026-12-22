@@ -14,6 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* <link href="https://fonts.cdnfonts.com/css/dm-serif-display" rel="stylesheet" /> */}
         <link href="https://fonts.cdnfonts.com/css/cormorant-garamond" rel="stylesheet" />  
         <link href="https://fonts.cdnfonts.com/css/dm-sans" rel="stylesheet" />   
+        <link href="https://fonts.cdnfonts.com/css/poppins" rel="stylesheet" />
       </head>
       <body>{children}</body>
     </html>
