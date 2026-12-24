@@ -22,31 +22,21 @@ export default function Navigation() {
           : "bg-transparent"
       }`}
     >
-      <a
-        href="#"
-        className="flex min-w-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-clr md:gap-3"
-      >
-        {/* Crops the empty space around the mark */}
-        <span className="relative block h-11 w-8 shrink-0 overflow-hidden">
-          <Image
-            src="/2.png"
-            alt=""
-            width={70}
-            height={70}
-            priority
-            className={`absolute left-1/2 top-1/2 h-[70px] w-[70px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain transition duration-300 ${
-              scrolled ? "" : "brightness-0 invert"
-            }`}
-          />
-        </span>
-        <span
-          className={`truncate font-sans text-lg font-semibold leading-none transition-colors duration-300 md:text-xl ${
-            scrolled ? "text-pry-clr" : "text-txt-clr"
-          }`}
-        >
-          T-prime <span className="text-acc-clr">Investment</span>
-        </span>
-      </a>
+<a
+  href="#"
+  className="flex min-w-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acc-clr"
+>
+  <Image
+    src="/tp-logo.png"
+    alt="T-prime Investment"
+    width={300}
+    height={70}
+    priority
+    className={`h-auto w-44 max-w-full object-contain transition duration-300 md:w-56 ${
+      scrolled ? "" : "brightness-0 invert"
+    }`}
+  />
+</a>
       <a
         href="#rsvp"
         className="sec-ff shrink-0 whitespace-nowrap rounded-full bg-acc-clr px-4 py-2.5 text-xs font-semibold tracking-wide text-pry-clr transition hover:bg-acc-hover-clr focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acc-clr md:px-5"

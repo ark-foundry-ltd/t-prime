@@ -33,22 +33,20 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.6fr_1fr_1.2fr] md:gap-14">
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-1">
-            <a href="#" className={`inline-flex items-center gap-3 ${focusClass}`}>
-              {/* Crops the empty space around the mark */}
-              <span className="relative block h-12 w-9 shrink-0 overflow-hidden">
-                <Image
-                  src="/2.png"
-                  alt=""
-                  width={77}
-                  height={77}
-                  className="absolute left-1/2 top-1/2 h-[77px] w-[77px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain"
-                />
-              </span>
-              <span className="font-sans text-2xl font-semibold leading-none">
-                T-prime <span className="text-acc-clr">Investment</span>
-              </span>
-            </a>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-pry-clr/70">
+<a href="#" className={`block w-fit ${focusClass}`}>
+  <Image
+    src="/tp-logo.png"
+    alt="T-prime Investment"
+    width={300}
+    height={70}
+    className="h-6 w-44 object-cover md:h-7 md:w-56"
+  />
+</a>
+<p className="mt-4 max-w-xs text-sm leading-relaxed text-pry-clr/70">
+  Premium properties, presented with the detail you need to decide with
+  confidence.
+</p>
+            <p className="mt-0 max-w-xs text-sm leading-relaxed text-pry-clr/70">
               Premium properties, presented with the detail you need to decide with
               confidence.
             </p>
