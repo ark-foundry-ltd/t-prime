@@ -116,7 +116,7 @@ export default function Hero() {
               <dt className="mt-1 text-[11px] uppercase tracking-widest text-txt-clr/55">
                 {s.label}
               </dt>
-              <dd className="font-sans text-2xl text-acc-clr md:text-3xl">
+              <dd className="font-sans text-2xl text-txt-clr md:text-3xl">
                 {s.value}
               </dd>
             </motion.div>
