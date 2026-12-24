@@ -10,8 +10,9 @@ const links = [
 
 // TODO: replace with your real contact details.
 const contact = [
-  { icon: Phone, label: "+234 800 000 0000", href: "tel:+2348000000000" },
-  { icon: Mail, label: "hello@tprime.com", href: "mailto:hello@tprime.com" },
+  { icon: Phone, label: "+234 813 132 1906", href: "tel:+2348131321906" },
+  { icon: Phone, label: "+234 7069475359", href: "tel:+2347069475359" },
+  { icon: Mail, label: "teeprimeproperties.ng@gmail.com", href: "mailto:teeprimeproperties.ng@gmail.com" },
   { icon: MapPin, label: "Port Harcourt, Rivers State", href: undefined },
 ];
 
